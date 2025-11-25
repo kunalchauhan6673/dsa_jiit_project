@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DSA Visualizer</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    />
+
+    <!-- Toastr -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+    />
+
+    <!-- Better fonts: DM Sans (UI) + Space Grotesk (headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+</head>
+<body>
+    <!-- wrap all content -->
+    <div id="wrapper">
+        <!-- Maintains 80% width -->
+        <div class="container">
+            <!-- Header / Navbar -->
+            <header class="nav" id="navbar">
+                <a href="#" class="logo-link" aria-label="Go to home">
+                    <img src="logo.png" alt="DSA Visualizer logo" />
+                </a>
+
+                <nav class="menu" aria-label="Main navigation">
+                    <ul>
+                        <li><a href="#">HOME</a></li>
+                        <li><a href="#sorting-section">SORTING</a></li>
+                        <li><a href="#searching-section">SEARCHING</a></li>
+                        <li><a href="#dataStructure-section">DATA STRUCTURE</a></li>
+                        <li><a href="#about-section">ABOUT</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <main>
+                <!-- Hero Section -->
+                <section class="heroSection" aria-labelledby="hero-heading">
+                    <div class="heroLeft">
+                        <div class="leftHeading" id="hero-heading">
+                            <i class="fa-solid fa-magnifying-glass" id="glass" aria-hidden="true"></i>
+                            DATA STRUCTURE AND ALGORITHM
+                            <span>
+                                <span id="headding-V">V</span>ISUALIZER
+                            </span>
+                        </div>
+
+                        <div class="leftSubheading">
+                            <p>You can visualize every iteration of DSA</p>
+                        </div>
+
+                        <div class="leftOption" aria-label="Quick navigation to sections">
+                            <button class="dsaOption" type="button" onclick="scrollToSection('sorting-section')">
+                                Sorting
+                            </button>
+                            <button class="dsaOption" type="button" onclick="scrollToSection('searching-section')">
+                                Searching
+                            </button>
+                            <button class="dsaOption" type="button" onclick="scrollToSection('dataStructure-section')">
+                                Data Structure
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right side visual is handled via CSS background on .heroRight -->
+                    <div class="heroRight" aria-hidden="true"></div>
+                </section>
+
+                <!-- Sorting Section -->
+                <section class="sortingSection" id="sorting-section" aria-labelledby="sorting-heading">
+                    <div class="sortingOverlay">
+                        <h3 id="sorting-heading">What is sorting?</h3>
+                        <p>
+                            Sorting refers to the process of arranging elements in a particular order based on some key
+                            or comparison criteria. Sorting is a fundamental operation in DSA and plays a crucial role in
+                            various algorithms and applications. The goal of sorting is to make data more organized,
+                            easier to search, and faster to access.
+                        </p>
+
+                        <div class="card-wrapper">
+                            <article class="card">
+                                <div class="cardFront">
+                                    <h3>Bubble Sort</h3>
+                                    <p>
+                                        Bubble sort is a simple sorting algorithm that repeatedly steps through the
+                                        list, compares adjacent elements, and swaps them if they are in the wrong
+                                        order.
+                                    </p>
+                                </div>
+                                <div class="cardBack">
+                                    <h3>How Does it Work?</h3>
+                                    <ul>
+                                        <li>Compares each pair of adjacent elements in the list.</li>
+                                        <li>Swaps them if they are in the wrong order.</li>
+                                        <li>Repeats until no swaps are needed (array is sorted).</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="cardFront">
+                                    <h3>Selection Sort</h3>
+                                    <p>
+                                        Selection sort divides the list into sorted and unsorted parts, repeatedly
+                                        selecting the smallest element from the unsorted part and swapping it with the
+                                        first element of the unsorted part.
+                                    </p>
+                                </div>
+                                <div class="cardBack">
+                                    <h3>How Does it Work?</h3>
+                                    <ul>
+                                        <li>Divide the list into sorted and unsorted parts.</li>
+                                        <li>Find the smallest element in the unsorted part.</li>
+                                        <li>Swap it with the first element of the unsorted part.</li>
+                                        <li>Repeat until the list is fully sorted.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="cardFront">
+                                    <h3>Quick Sort</h3>
+                                    <p>
+                                        Quick sort is a highly efficient sorting algorithm that uses a divide-and-conquer
+                                        approach to sort elements in a list by partitioning the list into smaller
+                                        sublists based on a pivot element.
+                                    </p>
+                                </div>
+                                <div class="cardBack">
+                                    <h3>How Does it Work?</h3>
+                                    <ul>
+                                        <li>Select a pivot element from the list.</li>
+                                        <li>
+                                            Partition: move elements smaller than the pivot to the left and larger to the
+                                            right.
+                                        </li>
+                                        <li>Recursively sort left and right sublists.</li>
+                                        <li>Combine for the final sorted list.</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="headder">
+                        <h1>Sorting Visualizer</h1>
+                    </div>
+
+                    <div class="top">
+                        <div class="top_left">
+                            <div class="inputSection">
+                                <input
+                                    type="text"
+                                    class="arrInput"
+                                    placeholder="Enter the array values (space-separated)"
+                                    aria-label="Enter array values for sorting"
+                                />
+                                <button class="genrateBtn" type="button">Generate Array</button>
+                            </div>
+                            <div class="arryOutput">
+                                <div class="arrDisplay"></div>
+                            </div>
+                        </div>
+
+                        <div class="top_right">
+                            <div class="selectMethod">
+                                <select id="selectTech" aria-label="Select sorting method">
+                                    <option value="">Sorting Method</option>
+                                    <option value="Bs">Bubble sort</option>
+                                    <option value="ss">Selection sort</option>
+                                    <option value="Qs">Quick sort</option>
+                                    <option value="Is">Insertion sort</option>
+                                </select>
+                                <button class="sortBtn" type="button">Sort</button>
+                            </div>
+                            <div class="sortingContainer"></div>
+                        </div>
+                    </div>
+
+                    <div class="bottom">
+                        <div class="left_bottom">
+                            <div class="bottom_headder">
+                                <h3>Iteration</h3>
+                            </div>
+                            <div class="iterationContainer" aria-live="polite"></div>
+                        </div>
+                        <div class="right_bottom">
+                            <div class="detailsSection">
+                                <h3 class="detailsHeading"></h3>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Algo</th>
+                                            <th colspan="3">Time complexity</th>
+                                            <th>Space complexity</th>
+                                        </tr>
+                                        <tr>
+                                            <th></th>
+                                            <th>Best</th>
+                                            <th>Average</th>
+                                            <th>Worst</th>
+                                            <th>Worst</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="algoName"></td>
+                                            <td class="bestTime"></td>
+                                            <td class="avgTime"></td>
+                                            <td class="worstTime"></td>
+                                            <td class="worstSpace"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <h4 class="keyPoint"></h4>
+                                <div class="content"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Searching Section -->
+                <section class="searchingSection" id="searching-section" aria-labelledby="searching-heading">
+                    <div class="searchingOverlay">
+                        <h3 id="searching-heading">What is Searching?</h3>
+                        <p>
+                            Searching refers to the process of finding a specific element or value within a collection of
+                            data. This collection can be an array, a list, a tree, or any other data structure. The goal
+                            of searching algorithms is to efficiently locate the target element using a specific
+                            strategy or algorithm.
+                        </p>
+
+                        <div class="card-wrapper">
+                            <article class="card">
+                                <div class="cardFront">
+                                    <h3>Linear search</h3>
+                                    <p>
+                                        Linear search is a basic searching algorithm that sequentially checks each
+                                        element in a list until the target element is found or the end of the list is
+                                        reached.
+                                    </p>
+                                </div>
+                                <div class="cardBack">
+                                    <h3>How Does it Work?</h3>
+                                    <ul>
+                                        <li>Sequentially checks each element.</li>
+                                        <li>Compares each element with the target.</li>
+                                        <li>Stops when a match is found or the end is reached.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="cardFront">
+                                    <h3>Binary search</h3>
+                                    <p>
+                                        A fast algorithm for finding a target in a sorted array by repeatedly dividing
+                                        the search space in half until the target is found or the search space is
+                                        empty.
+                                    </p>
+                                </div>
+                                <div class="cardBack">
+                                    <h3>How Does it Work?</h3>
+                                    <ul>
+                                        <li>Requires the array to be sorted.</li>
+                                        <li>Compares the target with the middle element.</li>
+                                        <li>Halves the search interval each step.</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="findOverLay" onclick="closeOverLay()">
+                        <i class="fa-solid fa-xmark xmark" aria-hidden="true"></i>
+                        <div class="messageBox"></div>
+                    </div>
+
+                    <div class="headder">
+                        <h1>Searching Visualizer</h1>
+                    </div>
+
+                    <div class="searchTop">
+                        <div class="topLeft">
+                            <div class="inputSection">
+                                <input
+                                    type="text"
+                                    class="arrInput"
+                                    placeholder="Enter the array values (space-separated)"
+                                    aria-label="Enter array values for searching"
+                                />
+                                <button
+                                    class="genrateBtn"
+                                    id="searchGenrate"
+                                    type="button"
+                                    onclick="scrollToSection('searching-section')"
+                                >
+                                    Generate Array
+                                </button>
+                            </div>
+                            <div class="arryOutput">
+                                <div class="arrDisplay" id="showArray"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="topRight">
+                            <div class="selectMethod">
+                                <input
+                                    type="text"
+                                    class="valueInput"
+                                    placeholder="Enter the value"
+                                    aria-label="Enter value to search"
+                                />
+                                <select id="searchMethod" aria-label="Select searching method">
+                                    <option value="">Searching Method</option>
+                                    <option value="LS">Linear Searching</option>
+                                    <option value="BS">Binary Searching</option>
+                                </select>
+                                <button class="sortBtn" id="searchBtn" type="button">Search</button>
+                            </div>
+                            <div class="searchingContainer"></div>
+                        </div>
+                    </div>
+
+                    <div class="searchBottom">
+                        <div class="leftBottom">
+                            <div class="bottom_headder">
+                                <h3>Iteration</h3>
+                            </div>
+                            <div class="SiterationContainer" aria-live="polite"></div>
+                        </div>
+                        <div class="rightBottom">
+                            <div class="detailsSection">
+                                <h3 class="SearchingHeading"></h3>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Algo</th>
+                                            <th colspan="3">Time complexity</th>
+                                            <th>Space complexity</th>
+                                        </tr>
+                                        <tr>
+                                            <th></th>
+                                            <th>Best</th>
+                                            <th>Average</th>
+                                            <th>Worst</th>
+                                            <th>Worst</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="algoName2"></td>
+                                            <td class="bestTime2"></td>
+                                            <td class="avgTime2"></td>
+                                            <td class="worstTime2"></td>
+                                            <td class="worstSpace2"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <h4 class="keyPoint2"></h4>
+                                <div class="content2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DSA Section -->
+                <section class="dsaSection" id="dataStructure-section" aria-labelledby="dsa-heading">
+                    <div class="dsaHeadder">
+                        <h1 id="dsa-heading">Data Structure Visualizer</h1>
+                    </div>
+                    <div class="DsaOverlay">
+                        <h3>What is data structure?</h3>
+                        <p>
+                            Data structure is a way of organizing and storing data in a computer system so that it can
+                            be accessed and manipulated efficiently. It defines the relationship between the data
+                            elements and enables operations such as insertion, deletion, searching, and sorting.
+                        </p>
+
+                        <div class="card-wrapper">
+                            <article class="card">
+                                <div class="cardFront">
+                                    <h3>Array</h3>
+                                    <p>
+                                        Arrays in programming store elements of the same type in contiguous memory,
+                                        enabling efficient index-based access.
+                                    </p>
+                                </div>
+                                <div class="cardBack">
+                                    <h3>Features of Array</h3>
+                                    <ul>
+                                        <li>Contiguous memory for storing elements.</li>
+                                        <li>Direct access using index.</li>
+                                        <li>Fixed size after creation.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="cardFront">
+                                    <h3>Stack</h3>
+                                    <p>
+                                        A stack is a collection of elements that supports operations like pushing
+                                        (adding) elements onto the top and popping (removing) elements from the top.
+                                    </p>
+                                </div>
+                                <div class="cardBack">
+                                    <h3>Operations of stack</h3>
+                                    <ul>
+                                        <li>Push: Adds an element to the top of the stack.</li>
+                                        <li>Pop: Removes and returns the top element of the stack.</li>
+                                        <li>Peek: Returns the top element without removing it.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <div class="cardFront">
+                                    <h3>Queue</h3>
+                                    <p>
+                                        A queue is a linear data structure with FIFO behavior, where elements are added
+                                        at the rear/tail and removed from the front/head.
+                                    </p>
+                                </div>
+                                <div class="cardBack">
+                                    <h3>Operations of queue</h3>
+                                    <ul>
+                                        <li>Enqueue: Adds an element to the rear of the queue.</li>
+                                        <li>Dequeue: Removes and returns the front element.</li>
+                                        <li>Front/Peek: Returns the front element without removing it.</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="displayDsa">
+                        <div class="inputDsa">
+                            <select
+                                id="data-structure-input"
+                                onchange="SelectDsa()"
+                                aria-label="Select data structure"
+                            >
+                                <option value="sel">Select</option>
+                                <option value="arr">Array</option>
+                                <option value="stk">Stack</option>
+                                <option value="que">Queue</option>
+                            </select>
+
+                            <div class="DisplayArray">
+                                <input
+                                    type="text"
+                                    placeholder="Enter size of array"
+                                    id="arrSize"
+                                    aria-label="Enter array size"
+                                />
+                                <button type="button" onclick="genrateBlankArray()">Generate</button>
+                                <input
+                                    type="text"
+                                    placeholder="Enter value"
+                                    id="arrValue"
+                                    aria-label="Enter value for array"
+                                />
+                                <button type="button" onclick="addValueToArray()">Add</button>
+                            </div>
+
+                            <div class="stackSection">
+                                <select name="operation" id="selectBox" aria-label="Stack operation">
+                                    <option value="push">Push</option>
+                                    <option value="pop">Pop</option>
+                                    <option value="peek">Peek</option>
+                                </select>
+                                <input
+                                    type="text"
+                                    placeholder="Enter the value"
+                                    id="pushInput"
+                                    aria-label="Enter value to push on stack"
+                                />
+                                <button class="dynamicBtn" type="button">Push</button>
+                            </div>
+
+                            <div class="QSection">
+                                <select name="operation" id="queueSelectBox" aria-label="Queue operation">
+                                    <option value="push">Push</option>
+                                    <option value="pop">Pop</option>
+                                    <option value="peek">Peek</option>
+                                </select>
+                                <input
+                                    type="text"
+                                    placeholder="Enter the value"
+                                    id="queueInput"
+                                    aria-label="Enter value to enqueue"
+                                />
+                                <button class="QueueBtn" type="button">Enqueue</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="outputDsa">
+                        <!-- Stack / Queue / Array visual output injected here -->
+                    </div>
+                </section>
+
+                <!-- About / Footer Section (for ABOUT link) -->
+                <section class="about" id="about-section" aria-label="About this project">
+                    <div class="logoSection">
+                        <img src="logo.png" alt="DSA Visualizer logo" />
+                        <div class="slog">
+                            <span>Learn. Visualize. Understand.</span>
+                        </div>
+                        <span class="copyright">
+                            &copy; <span id="year-span"></span> DSA Visualizer
+                        </span>
+                    </div>
+                    <div class="quickLink">
+                        <span class="ftr-headding">Quick links</span>
+                        <ul>
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#sorting-section">Sorting</a></li>
+                            <li><a href="#searching-section">Searching</a></li>
+                            <li><a href="#dataStructure-section">Data Structures</a></li>
+                        </ul>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        // Set dynamic year in footer
+        const yearSpan = document.getElementById('year-span');
+        if (yearSpan) {
+            yearSpan.textContent = new Date().getFullYear();
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
